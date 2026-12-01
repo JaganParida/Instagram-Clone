@@ -1,51 +1,57 @@
-const userModel = require("../models/user.model");
-const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
+const userModel = require("../models/user.model");
+const bcrypt = require("bcryptjs");
 
-async function registerContoller(req, res) {
-  const { username, email, password, bio, profileImg } = req.body;
+const registerController = async (req, res) => {
+  const { username, email, password, bio, profileimg } = req.body;
 
-  const isUserAlreadyExist = await userModel.findOne({
+  const isUserExistBy = await userModel.findOne({
     $or: [{ username }, { email }],
   });
 
-  if (isUserAlreadyExist) {
+  if (isUserExistBy) {
     return res.status(409).json({
       message:
-        "user already exists" + isUserAlreadyExist.email == email
-          ? "email already exits"
-          : "Username elready exists",
+        "user already exists" +
+        " " +
+        (isUserExistBy.email == email
+          ? "with this email"
+          : "with this username"),
     });
   }
 
-  const hash = crypto.createHash("sha256").update(password).digest("hex");
+  // const hash = crypto.createHash("sha256").update(password).digest("hex");
+  const hash = await bcrypt.hash(password, 12);
 
   const user = await userModel.create({
     username,
     email,
-    password: hash,
-    profileImg,
     bio,
+    profileimg,
+    password: hash,
   });
 
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-    expiresIn: "1d",
-  });
-
+  const token = jwt.sign(
+    { id: user._id, username: user.username },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "1d",
+    },
+  );
   res.cookie("token", token);
 
   res.status(201).json({
-    message: "user is registered",
+    message: "User registered successfully",
     user: {
-      email: user.email,
       username: user.username,
+      email: user.email,
       bio: user.bio,
-      profileImg: user.profileImg,
+      profileImg: user.profileimg,
     },
   });
-}
+};
 
-async function loginController(req, res) {
+const loginController = async (req, res) => {
   const { username, email, password } = req.body;
 
   const user = await userModel.findOne({
@@ -54,38 +60,51 @@ async function loginController(req, res) {
 
   if (!user) {
     return res.status(404).json({
-      message: "user not found",
+      message: "User not found",
     });
   }
 
-  const hash = crypto.createHash("sha256").update(password).digest("hex");
+  const isPasswordValid = await bcrypt.compare(password, user.password);
 
-  const isPassword = hash === user.password;
-
-  if (!isPassword) {
+  if (!isPasswordValid) {
     return res.status(401).json({
-      message: "password is invalid",
+      message: "password invalid",
     });
   }
 
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-    expiresIn: "1h",
-  });
+  const token = jwt.sign(
+    { id: user._id, username: user.username },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "1d",
+    },
+  );
 
   res.cookie("token", token);
 
   res.status(200).json({
-    message: "LoggedIn successfully",
+    message: "User loggedin succesfully",
     user: {
       username: user.username,
       email: user.email,
       bio: user.bio,
-      profileImg: user.profileImg,
+      profileimg: user.profileimg,
     },
   });
-}
-
-module.exports = {
-  registerContoller,
-  loginController,
 };
+
+const getMeController = async (req, res) => {
+  const userId = req.user.id;
+
+  const user = await userModel.findById(userId);
+  res.status(200).json({
+    user: {
+      username: user.username,
+      email: user.email,
+      bio: user.bio,
+      profileImage: user.profileimg,
+    },
+  });
+};
+
+module.exports = { registerController, loginController, getMeController };
