@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState } from "react";
 import { login, register, getMme } from "./services/auth.api";
 
 export const AuthContext = createContext();
@@ -7,10 +7,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (email, password) => {
+  const handleLogin = async (username, password) => {
     setLoading(true);
     try {
-      const response = await login(email, password);
+      const response = await login(username, password);
       setUser(response.user);
     } catch (err) {
       console.log(err);
