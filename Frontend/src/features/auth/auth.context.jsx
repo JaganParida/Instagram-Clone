@@ -1,39 +1,50 @@
-import { createContext, useState } from "react";
-import { login, register, getMme } from "./services/auth.api";
+import { createContext, useEffect, useState } from "react";
+import { getMe } from "./services/auth.api";
 
 export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  const handleLogin = async (username, password) => {
-    setLoading(true);
-    try {
-      const response = await login(username, password);
-      setUser(response.user);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    let isMounted = true;
 
-  const handleRegister = async (username, email, password) => {
-    setLoading(true);
-    try {
-      const response = await register(username, email, password);
-      setUser(response.user);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+    const restoreUser = async () => {
+      try {
+        const response = await getMe();
+        if (isMounted) {
+          setUser(response.user);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setUser(null);
+          if (error.response?.status !== 401) {
+            console.error("Failed to restore the logged-in user", error);
+          }
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    restoreUser();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, handleLogin, handleRegister }}
+      value={{
+        user,
+        setUser,
+        loading,
+        setLoading,
+      }}
     >
       {children}
     </AuthContext.Provider>

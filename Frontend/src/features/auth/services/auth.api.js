@@ -30,7 +30,7 @@ export async function login(username, password) {
   }
 }
 
-export async function getMme() {
+export async function getMe() {
   try {
     const response = await api.get("/get-me");
     return response.data;

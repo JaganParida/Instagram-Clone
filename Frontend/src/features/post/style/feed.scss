@@ -1,0 +1,84 @@
+.feed-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .feed {
+    padding-top: 2rem;
+    max-width: 350px;
+    width: 100%;
+
+    .posts {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .post {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+      background-color: #0f1419;
+    }
+
+    .user {
+      padding-block: 0.5rem;
+      padding-inline: 1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+
+      .img-wrapper {
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 3px;
+        background: conic-gradient(
+          from 180deg,
+          #fdf497 0%,
+          #fd5949 25%,
+          #d6249f 55%,
+          #285aeb 80%,
+          #fdf497 100%
+        );
+
+        img {
+          width: 3rem;
+          object-fit: cover;
+          border-radius: 50%;
+          border: 2px solid #1d1d1d;
+          display: block;
+          aspect-ratio: 1/1;
+        }
+      }
+    }
+
+    .icons {
+      display: flex;
+      justify-content: space-between;
+      padding-inline: 1rem;
+      font-size: 1.2rem;
+
+      .ri-heart-3-line {
+        cursor: pointer;
+      }
+      .ri-heart-3-fill {
+        color: red;
+        cursor: pointer;
+      }
+
+      .left {
+        display: flex;
+        gap: 0.7rem;
+      }
+    }
+
+    .bottom {
+      padding-bottom: 1rem;
+      padding-inline: 1rem;
+    }
+  }
+}

@@ -5,22 +5,27 @@ import axios from "axios";
 import { useAuth } from "../hooks/useAuth";
 
 const login = () => {
+  const { user, handleLogin, loading } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  const { handleLogin, loading } = useAuth();
   const navigate = useNavigate();
 
   if (loading) {
-    return <h1>Loading....</h1>;
+    return (
+      <main>
+        {" "}
+        <h1>Loading....</h1>
+      </main>
+    );
   }
 
   async function handleFormSubmit(e) {
     e.preventDefault();
 
-    handleLogin(username, password).then((res) => {
+    await handleLogin(username, password).then((res) => {
       console.log(res);
-      navigate("/");
+      navigate("/feed");
     });
   }
 
@@ -35,6 +40,7 @@ const login = () => {
             }}
             type="text"
             name="username"
+            id="username"
             placeholder="Enter username"
           />
           <input
@@ -43,6 +49,7 @@ const login = () => {
             }}
             type="password"
             name="password"
+            id="password"
             placeholder="Enter password"
           />
           <button>Login</button>

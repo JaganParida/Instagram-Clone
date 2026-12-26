@@ -14,12 +14,13 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: [true, "password is required"],
+    select: false,
   },
   bio: String,
   profileimg: {
     type: String,
     default:
-      "https://ik.imagekit.io/xscpkjvr9/cohort-2-insta-clone-posts/a295300c09304aa23b5c54f190593f3c.jpg",
+      "https://images.unsplash.com/photo-1795013425863-a0ebb9fd0d79?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
 });
 

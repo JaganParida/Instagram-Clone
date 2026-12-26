@@ -26,3 +26,51 @@ html {
     "Helvetica Neue",
     sans-serif;
 }
+
+.home {
+  width: 100%;
+  min-height: 100vh;
+  text-align: center;
+  padding-top: 50px;
+  font-size: 3rem;
+  font-weight: 700;
+  background-color: #1d1d1d;
+
+  h1,
+  span {
+    background: radial-gradient(
+      circle at 30% 107%,
+      #fdf497 0%,
+      #fdf497 5%,
+      #fd5949 45%,
+      #d6249f 60%,
+      #285aeb 90%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+  }
+}
+.nav-bar {
+  background-color: #262a37;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 10px;
+  font-size: 1.3rem;
+
+  justify-content: space-between;
+  .primary-button {
+    background-color: mediumseagreen;
+    border-radius: none;
+    outline: none;
+    border: none;
+    padding: 10px 15px;
+    transition: scale 0.15s ease-out;
+
+    &:active {
+      scale: 0.95;
+    }
+  }
+}
