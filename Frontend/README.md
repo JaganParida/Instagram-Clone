@@ -1,16 +1,63 @@
-# React + Vite
+# Instagram Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Status-Under%20Development-orange?style=for-the-badge](https://img.shields.io/badge/Status-Under%20Development-orange?style=for-the-badge)" alt="Under Development" />
+\</p>
 
-Currently, two official plugins are available:
+\<p align="center"> A full-stack social media application inspired by Instagram, built to connect users through posts, likes, and follower interactions. \</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+\<p align="center"> \<img src="[https://img.shields.io/badge/React-Frontend-blue?logo=react](https://img.shields.io/badge/React-Frontend-blue?logo=react)" alt="React" /> \<img src="[https://img.shields.io/badge/Node.js-Backend-green?logo=node.js](https://img.shields.io/badge/Node.js-Backend-green?logo=node.js)" alt="Node.js" /> \<img src="[https://img.shields.io/badge/Express.js-Framework-black?logo=express](https://img.shields.io/badge/Express.js-Framework-black?logo=express)" alt="Express.js" /> \<img src="[https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb](https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb)" alt="MongoDB" /> \<img src="[https://img.shields.io/badge/JWT-Authentication-black?logo=jsonwebtokens](https://img.shields.io/badge/JWT-Authentication-black?logo=jsonwebtokens)" alt="JWT" /> \</p>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Overview
 
-## Expanding the ESLint configuration
+Instagram Clone is a full-stack social media application that replicates the core social networking experience of Instagram. Users can create accounts, log in securely, publish posts, interact with content, and build connections with other users.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The application focuses on core social media functionality with a clean architecture and seamless frontend-backend integration.
+
+## Features
+
+### Authentication
+
+- User registration
+- Secure user login using JWT authentication
+
+### Posts & Feed
+
+- Create and publish posts
+- View posts in the feed
+- Like and unlike posts
+- Collection-based like management
+
+### User Connections
+
+- Follow and unfollow users
+- View followers
+- View following
+
+## Tech Stack
+
+| Technology | Purpose                         |
+| :--------- | :------------------------------ |
+| React.js   | Frontend development            |
+| Node.js    | Backend runtime                 |
+| Express.js | Backend framework and REST APIs |
+| MongoDB    | Database                        |
+| JWT        | Authentication                  |
+
+## Author
+
+**Jagan Parida**
+
+\<p>
+&#x20; \<a href="[https://github.com/JaganParida](https://github.com/JaganParida)">GitHub\</a> ·
+&#x20; \<a href="[https://linkedin.com/in/jagan-parida04](https://linkedin.com/in/jagan-parida04)">LinkedIn\</a> ·
+&#x20; \<a href="[https://jaganparida.com](https://jaganparida.com)">Portfolio\</a>
+\</p>
+
+---
+
+\<p align="center">
+&#x20; \<sub>Built with React, Node.js, Express.js, and MongoDB.\</sub>
+\</p>
